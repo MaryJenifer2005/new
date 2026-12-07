@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ophel Ministry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1b4a;--mute:#6e5f8a;--card:rgba(255,255,255,.88);--pink:#ff5fa2;--orange:#ff9f43;--teal:#14c4b0;--blue:#4f7cff;--violet:#8b5cf6;--gold:#ffc83d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);
+background:#5b3fd1 linear-gradient(135deg,#4f7cff 0%,#8b5cf6 35%,#ff5fa2 70%,#ff9f43 100%) fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#fff;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:2rem;margin:0;line-height:1.1}
+.tag{margin:0;opacity:.9;font-size:.9rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.2);padding:6px;border-radius:999px;backdrop-filter:blur(8px)}
+nav button{border:0;background:transparent;color:#fff;font:600 .95rem 'Quicksand';padding:9px 16px;border-radius:999px;cursor:pointer}
+nav button.on{background:#fff;color:var(--violet)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(40,10,90,.18)}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:#fff}
+.stat b{font-size:1.9rem;line-height:1;display:block}
+.stat span{color:var(--mute);font-size:.85rem;font-weight:600}
+h2{font-size:1.15rem;margin:0 0 12px}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;margin:8px 0;font-size:.9rem;font-weight:600}
+.bar i{display:block;height:14px;border-radius:99px;background:#eee6fb;overflow:hidden}
+.bar i u{display:block;height:100%;border-radius:99px;text-decoration:none}
+.btn{border:0;border-radius:14px;padding:10px 18px;font:700 .95rem 'Quicksand';cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 4px 12px rgba(255,95,162,.4)}
+.btn.alt{background:#fff;color:var(--violet);box-shadow:none;border:2px solid #e3d8fb}
+.btn.sm{padding:6px 12px;font-size:.8rem}
+.btn.del{background:#fff;color:#d6336c;border:2px solid #ffd3e3;box-shadow:none}
+.bar-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.bar-top input{flex:1;min-width:180px}
+input,select,textarea{width:100%;font:500 1rem 'Quicksand';color:var(--ink);padding:10px 12px;border:2px solid #e3d8fb;border-radius:12px;background:#fff}
+label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 4px;color:var(--mute)}
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.fam .photo{height:150px;border-radius:16px;background:linear-gradient(135deg,#ffe3f0,#e0e7ff);display:grid;place-items:center;font-size:48px;overflow:hidden;margin-bottom:12px}
+.fam .photo img,.av img{width:100%;height:100%;object-fit:cover}
+.fam h3{margin:0 0 2px;font-size:1.2rem}
+.sub{color:var(--mute);font-size:.85rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:#f1eafe;border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mem{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #e3d8fb}
+.mem:last-child{border:0}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;color:#fff;overflow:hidden;font-weight:700}
+.mem .info{flex:1;min-width:0}
+.mem .info b{display:block}
+.ev{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #e3d8fb}
+.ev:last-child{border:0}
+.ev .d{min-width:56px;text-align:center;border-radius:14px;padding:6px;color:#fff;font-weight:700;line-height:1.1}
+.ev .d small{display:block;font-weight:600;font-size:.7rem}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(30,10,70,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20;overflow:auto}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:24px;padding:22px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.box h2{font-family:'Pacifico',cursive;font-weight:400;font-size:1.5rem;color:var(--violet)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.show{opacity:1}
+.hide{display:none}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">🕊️</div><div><h1>Ophel Ministry</h1><p class="tag">Our families, our people, our celebrations</p></div></div>
+ <nav id="nav">
+  <button data-t="dash" class="on">📊 Dashboard</button>
+  <button data-t="fam">🏡 Families</button>
+  <button data-t="mem">👥 Members</button>
+  <button data-t="ev">🎉 Events</button>
+ </nav>
+</header>
+
+<section id="dash">
+ <div class="grid stats" id="stats"></div>
+ <div class="grid two">
+  <div class="card"><h2>💍 Marital status</h2><div id="chMar"></div></div>
+  <div class="card"><h2>🎂 Age groups</h2><div id="chAge"></div></div>
+  <div class="card"><h2>🎓 Work and study</h2><div id="chOcc"></div></div>
+  <div class="card"><h2>🎈 Coming up soon</h2><div id="soon"></div></div>
+ </div>
+ <div class="row" style="margin-top:16px">
+  <button class="btn alt" id="exp">⬇️ Download backup</button>
+  <button class="btn alt" id="impb">⬆️ Restore backup</button>
+  <input type="file" id="imp" accept=".json" class="hide">
+ </div>
+</section>
+
+<section id="fam" class="hide">
+ <div class="bar-top"><input id="qf" placeholder="🔍 Search families"><button class="btn" id="addF">➕ Add family</button></div>
+ <div class="fam" id="famList"></div>
+</section>
+
+<section id="mem" class="hide">
+ <div class="bar-top"><input id="qm" placeholder="🔍 Search members"><select id="fm" style="max-width:200px"></select><button class="btn" id="addM">➕ Add member</button></div>
+ <div class="card" id="memList"></div>
+</section>
+
+<section id="ev" class="hide">
+ <div class="bar-top"><button class="btn" id="addE">➕ Add custom event</button></div>
+ <div class="card" id="evList"></div>
+</section>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY='ophel-ministry-v1',S={families:[],members:[],events:[]},COL=['#ff5fa2','#4f7cff','#14c4b0','#ff9f43','#8b5cf6','#f0657a'];
+try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save in this browser')}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2000)}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function nextOcc(ds){var p=ds.split('-'),t=today(),d=new Date(t.getFullYear(),+p[1]-1,+p[2]);if(d<t)d=new Date(t.getFullYear()+1,+p[1]-1,+p[2]);return d}
+function age(ds){var p=ds.split('-'),t=new Date(),a=t.getFullYear()-p[0];if(t.getMonth()<p[1]-1||(t.getMonth()==p[1]-1&&t.getDate()<+p[2]))a--;return a}
+function fam(id){return S.families.find(function(f){return f.id==id})}
+function famName(id){var f=fam(id);return f?f.name:'No family'}
+function initials(n){return n.trim().charAt(0).toUpperCase()}
+function avatar(m,i){return '<div class="av" style="background:'+COL[i%COL.length]+'">'+(m.photo?'<img src="'+m.photo+'" alt="">':esc(initials(m.name)))+'</div>'}
+
+/* tabs */
+$('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;show(b.dataset.t)};
+function show(t){['dash','fam','mem','ev'].forEach(function(x){$(x).classList.toggle('hide',x!=t)});
+ [].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.dataset.t==t)});render()}
+
+/* events list built from members + custom */
+function allEvents(){var out=[];
+ S.members.forEach(function(m){
+  if(m.dob)out.push({kind:'🎂',title:m.name+'’s birthday',sub:famName(m.fid),date:nextOcc(m.dob),c:'#ff5fa2',base:m.dob});
+  if(m.marital=='Married'&&m.anniv)out.push({kind:'💍',title:m.name+'’s wedding anniversary',sub:famName(m.fid),date:nextOcc(m.anniv),c:'#8b5cf6'});
+ });
+ S.events.forEach(function(e){out.push({kind:'🎉',title:e.title,sub:e.note||'Custom event',date:nextOcc(e.date),c:'#14c4b0',id:e.id})});
+ out.forEach(function(o){if(o.base){var a=age(o.base);o.sub=o.sub.split(' · ')[0]+' · turning '+(o.date.getFullYear()-o.base.split('-')[0])}});
+ return out.sort(function(a,b){return a.date-b.date})}
+function evRow(e){var days=Math.round((e.date-today())/864e5),w=days==0?'Today!':days==1?'Tomorrow':'in '+days+' days';
+ return '<div class="ev"><div class="d" style="background:'+e.c+'">'+e.date.getDate()+'<small>'+MON[e.date.getMonth()]+'</small></div><div style="flex:1"><b>'+e.kind+' '+esc(e.title)+'</b><div class="sub">'+esc(e.sub)+' · '+w+'</div></div>'+(e.id?'<button class="btn del sm" data-delev="'+e.id+'">Delete</button>':'')+'</div>'}
+
+/* render */
+function bars(el,data,colors){var max=Math.max.apply(null,data.map(function(d){return d[1]}).concat([1]));
+ el.innerHTML=data.map(function(d,i){return '<div class="bar"><span>'+d[0]+'</span><i><u style="width:'+(d[1]/max*100)+'%;background:'+colors[i%colors.length]+'"></u></i><b>'+d[1]+'</b></div>'}).join('')}
+function render(){
+ var M=S.members,F=S.families,mon=new Date().getMonth(),ev=allEvents();
+ var bdMonth=M.filter(function(m){return m.dob&&+m.dob.split('-')[1]-1==mon}).length;
+ var st=[['🏡',F.length,'Families','#ff5fa2'],['👥',M.length,'Members','#4f7cff'],['💍',M.filter(function(m){return m.marital=='Married'}).length,'Married','#8b5cf6'],['🎂',bdMonth,'Birthdays this month','#ff9f43'],['🎓',M.filter(function(m){return m.kind=='Study'}).length,'Students','#14c4b0']];
+ $('stats').innerHTML=st.map(function(s){return '<div class="card stat"><div class="ic" style="background:'+s[3]+'">'+s[0]+'</div><div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></div>'}).join('');
+ bars($('chMar'),['Single','Married','Widowed','Divorced'].map(function(k){return [k,M.filter(function(m){return m.marital==k}).length]}),COL);
+ var g=[['Children (0–12)',0,12],['Teens (13–19)',13,19],['Adults (20–59)',20,59],['Seniors (60+)',60,200]];
+ bars($('chAge'),g.map(function(x){return [x[0],M.filter(function(m){if(!m.dob)return false;var a=age(m.dob);return a>=x[1]&&a<=x[2]}).length]}),['#14c4b0','#4f7cff','#ff9f43','#ff5fa2']);
+ bars($('chOcc'),['Working','Study','Other'].map(function(k){return [k=='Working'?'Working':k=='Study'?'Studying':'Other',M.filter(function(m){return (m.kind||'Other')==k}).length]}),['#ff9f43','#4f7cff','#8b5cf6']);
+ $('soon').innerHTML=ev.length?ev.slice(0,5).map(evRow).join('').replace(/<button.*?<\/button>/g,''):'<div class="empty">Birthdays and weddings will show here once you add members.</div>';
+ /* families */
+ var q=$('qf').value.toLowerCase();
+ var fl=F.filter(function(f){return f.name.toLowerCase().indexOf(q)>-1});
+ $('famList').innerHTML=fl.length?fl.map(function(f){var ms=M.filter(function(m){return m.fid==f.id});
+  return '<div class="card"><div class="photo">'+(f.photo?'<img src="'+f.photo+'" alt="'+esc(f.name)+' family photo">':'🏡')+'</div><h3>'+esc(f.name)+' family</h3><div class="sub">'+(f.address?'📍 '+esc(f.address)+' · ':'')+ms.length+' member'+(ms.length==1?'':'s')+'</div><div class="chips">'+(ms.map(function(m){return '<span class="chip">'+esc(m.name)+'</span>'}).join('')||'<span class="sub">No members yet</span>')+'</div><div class="row"><button class="btn sm" data-addmem="'+f.id+'">➕ Member</button><button class="btn alt sm" data-editf="'+f.id+'">✏️ Edit</button><button class="btn del sm" data-delf="'+f.id+'">Delete</button></div></div>'}).join(''):'<div class="card empty" style="grid-column:1/-1">No families yet. Press “Add family” to begin.</div>';
+ /* members */
+ var sel=$('fm'),cur=sel.value;sel.innerHTML='<option value="">All families</option>'+F.map(function(f){return '<option value="'+f.id+'">'+esc(f.name)+'</option>'}).join('');sel.value=cur;
+ var qm=$('qm').value.toLowerCase();
+ var ml=M.filter(function(m){return m.name.toLowerCase().indexOf(qm)>-1&&(!sel.value||m.fid==sel.value)});
+ $('memList').innerHTML=ml.length?ml.map(function(m,i){var occ=m.kind=='Study'?'🎓 Studying '+esc(m.detail||''):m.kind=='Working'?'💼 '+esc(m.detail||'Working'):'';
+  return '<div class="mem">'+avatar(m,i)+'<div class="info"><b>'+esc(m.name)+'</b><div class="sub">'+esc(famName(m.fid))+' family · '+esc(m.marital||'')+(m.dob?' · 🎂 '+m.dob.split('-').reverse().join('/')+' ('+age(m.dob)+' yrs)':'')+'</div><div class="sub">'+occ+(m.marital=='Married'&&m.anniv?' · 💍 '+m.anniv.split('-').reverse().join('/'):'')+'</div></div><button class="btn alt sm" data-editm="'+m.id+'">✏️</button><button class="btn del sm" data-delm="'+m.id+'">🗑️</button></div>'}).join(''):'<div class="empty">No members found.</div>';
+ $('evList').innerHTML=ev.length?ev.map(evRow).join(''):'<div class="empty">No events yet. Add members with dates of birth or wedding dates, or create a custom event.</div>';
+}
+
+/* modal */
+function open(html){$('box').innerHTML=html;$('modal').classList.add('open')}
+function close(){$('modal').classList.remove('open')}
+$('modal').onclick=function(e){if(e.target==this)close()};
+var pending=null;
+function photoField(cur){pending=cur||null;return '<label>Photo</label><input type="file" id="ph" accept="image/*"><div id="pv" class="sub" style="margin-top:6px">'+(cur?'Photo added ✔':'')+'</div>'}
+document.addEventListener('change',function(e){
+ if(e.target.id=='ph'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pending=c.toDataURL('image/jpeg',.72);$('pv').textContent='Photo added ✔'};im.src=r.result};r.readAsDataURL(f)}
+ if(e.target.id=='mar'){$('annw').classList.toggle('hide',e.target.value!='Married')}
+});
+function famForm(f){f=f||{};open('<h2>'+(f.id?'Edit family':'New family')+'</h2><label>Family name</label><input id="fn" value="'+esc(f.name)+'" placeholder="e.g. Thomas"><label>Address or place</label><input id="fa" value="'+esc(f.address)+'">'+photoField(f.photo)+'<div class="row"><button class="btn" id="ok">Save family</button><button class="btn alt" id="no">Cancel</button></div>');
+ $('no').onclick=close;$('ok').onclick=function(){var n=$('fn').value.trim();if(!n){toast('Enter the family name');return}
+  if(f.id){f.name=n;f.address=$('fa').value.trim();f.photo=pending}else S.families.push({id:uid(),name:n,address:$('fa').value.trim(),photo:pending});
+  save();close();render();toast('Family saved')}}
+function memForm(m,fid){m=m||{};if(!S.families.length){toast('Add a family first');show('fam');return}
+ var fo=S.families.map(function(f){return '<option value="'+f.id+'"'+((m.fid||fid)==f.id?' selected':'')+'>'+esc(f.name)+'</option>'}).join('');
+ var mo=['Single','Married','Widowed','Divorced'].map(function(x){return '<option'+(m.marital==x?' selected':'')+'>'+x+'</option>'}).join('');
+ var ko=[['Working','Working'],['Study','Studying'],['Other','Not working or studying']].map(function(x){return '<option value="'+x[0]+'"'+(m.kind==x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('');
+ open('<h2>'+(m.id?'Edit member':'New member')+'</h2><label>Full name</label><input id="mn" value="'+esc(m.name)+'"><label>Family</label><select id="mf">'+fo+'</select><div class="two-col"><div><label>Date of birth</label><input type="date" id="md" value="'+esc(m.dob)+'"></div><div><label>Marital status</label><select id="mar">'+mo+'</select></div></div><div id="annw" class="'+(m.marital=='Married'?'':'hide')+'"><label>Wedding date</label><input type="date" id="an" value="'+esc(m.anniv)+'"></div><div class="two-col"><div><label>Occupation or study</label><select id="mk">'+ko+'</select></div><div><label>Job title, or course and school</label><input id="mt" value="'+esc(m.detail)+'"></div></div>'+photoField(m.photo)+'<div class="row"><button class="btn" id="ok">Save member</button><button class="btn alt" id="no">Cancel</button></div>');
+ $('no').onclick=close;$('ok').onclick=function(){var n=$('mn').value.trim();if(!n){toast('Enter the member’s name');return}
+  var d={name:n,fid:$('mf').value,dob:$('md').value,marital:$('mar').value,anniv:$('mar').value=='Married'?$('an').value:'',kind:$('mk').value,detail:$('mt').value.trim(),photo:pending};
+  if(m.id)Object.assign(m,d);else{d.id=uid();S.members.push(d)}
+  save();close();render();toast('Member saved')}}
+function evForm(){open('<h2>New event</h2><label>Event name</label><input id="en" placeholder="e.g. Family retreat"><label>Date</label><input type="date" id="ed"><label>Note</label><input id="eo"><div class="row"><button class="btn" id="ok">Save event</button><button class="btn alt" id="no">Cancel</button></div>');
+ $('no').onclick=close;$('ok').onclick=function(){if(!$('en').value.trim()||!$('ed').value){toast('Enter a name and date');return}
+  S.events.push({id:uid(),title:$('en').value.trim(),date:$('ed').value,note:$('eo').value.trim()});save();close();render();toast('Event saved')}}
+
+/* actions */
+$('addF').onclick=function(){famForm()};$('addM').onclick=function(){memForm()};$('addE').onclick=evForm;
+['qf','qm','fm'].forEach(function(i){$(i).oninput=render});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.addmem)memForm(null,d.addmem);
+ if(d.editf)famForm(fam(d.editf));
+ if(d.editm)memForm(S.members.find(function(m){return m.id==d.editm}));
+ if(d.delf&&confirm2('Delete this family and all its members?',function(){S.families=S.families.filter(function(f){return f.id!=d.delf});S.members=S.members.filter(function(m){return m.fid!=d.delf})}));
+ if(d.delm&&confirm2('Delete this member?',function(){S.members=S.members.filter(function(m){return m.id!=d.delm})}));
+ if(d.delev)confirm2('Delete this event?',function(){S.events=S.events.filter(function(x){return x.id!=d.delev})});
+});
+/* in-page confirm (browser dialogs are blocked) */
+function confirm2(msg,fn){open('<h2>Are you sure?</h2><p>'+msg+'</p><div class="row"><button class="btn" id="ok">Yes, delete</button><button class="btn alt" id="no">Keep it</button></div>');
+ $('no').onclick=close;$('ok').onclick=function(){fn();save();close();render();toast('Deleted')};return false}
+/* backup */
+$('exp').onclick=function(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='ophel-ministry-backup.json';document.body.appendChild(a);a.click();a.remove()};
+$('impb').onclick=function(){$('imp').click()};
+$('imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.families&&d.members){S={families:d.families,members:d.members,events:d.events||[]};save();render();toast('Backup restored')}else toast('That file is not a valid backup')}catch(e){toast('That file is not a valid backup')}};r.readAsText(f)};
+render();
+</script>
+</body>
+</html>
